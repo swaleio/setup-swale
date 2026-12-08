@@ -46,3 +46,7 @@ If any check fails, or `gpg` isn't installed, the step fails and installs nothin
 `swaleio/setup-swale@v1` follows the newest 1.x release of the action: when a release is published, an approved workflow moves `v1` to it. To pin the action exactly, use a release tag such as `@v1.0.0`, whose releases are immutable, or a commit SHA. A [workflow dependency lockfile](https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles) records the commit for you.
 
 The action's version is separate from the CLI's: the `version` input picks the CLI.
+
+## Feedback
+
+Report a bug or request a feature in [swaleio/feedback](https://github.com/swaleio/feedback), and ask questions in [Discussions](https://github.com/orgs/swaleio/discussions).
