@@ -45,6 +45,8 @@
   "schedule": [
     "before 6am on monday"
   ],
-  "dependencyDashboard": true,
+  "dependencyDashboard": {
+    "enabled": true
+  },
   "platformAutomerge": false
 }
