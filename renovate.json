@@ -1,0 +1,50 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": [
+    "Keeps the actions the tests run, and the versioned container images they install in, current. The action itself has no dependencies to update.",
+    "Renovate merges its own pull requests rather than using GitHub's auto-merge, which waits only for required checks; main requires none, so it would merge before the checks finished.",
+    "Schedules are in UTC, Renovate's default."
+  ],
+  "enabledManagers": [
+    "github-actions",
+    "custom.regex"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "A container image the tests install in, named with a version in the matrix, as alpine:3.22. One with a moving tag, as debian:stable-slim, has nothing to update.",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/[^/]+\\.yml$/"
+      ],
+      "matchStrings": [
+        "image:\\s*(?<depName>[a-z0-9][a-z0-9./-]*):(?<currentValue>[0-9][A-Za-z0-9._-]*)"
+      ],
+      "datasourceTemplate": "docker"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Every update but a major one goes in one pull request a week, which merges itself once the tests pass. A major update waits for review in a pull request of its own.",
+      "matchUpdateTypes": [
+        "digest",
+        "minor",
+        "patch"
+      ],
+      "groupName": "non-major updates",
+      "automerge": true
+    },
+    {
+      "description": "A new release of an action waits three days before Renovate offers it, so a compromised release is more likely to be caught before anything here runs it.",
+      "matchDatasources": [
+        "github-tags",
+        "github-releases"
+      ],
+      "minimumReleaseAge": "3 days"
+    }
+  ],
+  "schedule": [
+    "before 6am on monday"
+  ],
+  "dependencyDashboard": true,
+  "platformAutomerge": false
+}
