@@ -14,6 +14,8 @@ steps:
 
 It runs on Linux, macOS and Windows runners, x64 and arm64, and in container jobs, Alpine included.
 
+To start a Swale run from a workflow, wait for its result and cancel it with the job, see [Start a workflow run from a CI job](https://docs.swale.io/how-to-guides/start-a-workflow-run-from-a-ci-job).
+
 ## Inputs
 
 | Input     | Default  | Description                                                     |
